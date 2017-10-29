@@ -24,11 +24,11 @@ Completed trained model will be load back for testing data. Same process is run 
 > [ CIFAR-10 Dataset ](https://www.cs.toronto.edu/~kriz/cifar.html)
 
 ## [ PARAMETERS ]
-> `labels_placeholder = tf.placeholder(tf.int64, shape=[None])`
+> `labels_placeholder = tf.placeholder(tf.int64, shape=[None])` <br>
 > `images_placeholder = tf.placeholder(tf.float32, shape=[None, 3072])`
 
-> # Weights and bias are initialized as 0 and update/adjust according to label and image data.
-> `W = tf.Variable(tf.zeros([3072, 10]), name="Weight")`
+> Weights and bias are initialized as 0 and update/adjust according to label and image data.
+> `W = tf.Variable(tf.zeros([3072, 10]), name="Weight")` <br>
 > `b = tf.Variable(tf.zeros([10]), name="Bias")`
 
 > # Trained the prediction model by updated weights and bias.

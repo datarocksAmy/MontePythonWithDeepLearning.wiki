@@ -12,4 +12,24 @@
 Completed trained model will be load back for testing data. Same process is run by. The model accuracy will be display in the end.
 
 ## [ TRAINING/TESTING WORKFLOW ]
-## [ OBJECTIVES ]
+> Training Workflow : 
+> <br>
+![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab01/Graphs/Train%20Graph.png)<br><br>
+
+> Testing Workflow : 
+> <br>
+![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab01/Graphs/Test%20Graph.png)<br><br>
+
+## [ DATASET ]
+> [ CIFAR-10 Dataset ](https://www.cs.toronto.edu/~kriz/cifar.html)
+
+## [ PARAMETERS ]
+> `labels_placeholder = tf.placeholder(tf.int64, shape=[None])`
+> `images_placeholder = tf.placeholder(tf.float32, shape=[None, 3072])`
+
+> # Weights and bias are initialized as 0 and update/adjust according to label and image data.
+> `W = tf.Variable(tf.zeros([3072, 10]), name="Weight")`
+> `b = tf.Variable(tf.zeros([10]), name="Bias")`
+
+> # Trained the prediction model by updated weights and bias.
+> `y = tf.nn.softmax(tf.matmul(images_placeholder, W) + b, name="predictY")`

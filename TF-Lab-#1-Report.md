@@ -27,9 +27,9 @@ Completed trained model will be load back for testing data. Same process is run 
 > `labels_placeholder = tf.placeholder(tf.int64, shape=[None])` <br>
 > `images_placeholder = tf.placeholder(tf.float32, shape=[None, 3072])`
 
-> Weights and bias are initialized as 0 and update/adjust according to label and image data.
+> Weights and bias are initialized as 0 and update/adjust according to label and image data. <br>
 > `W = tf.Variable(tf.zeros([3072, 10]), name="Weight")` <br>
 > `b = tf.Variable(tf.zeros([10]), name="Bias")`
 
-> # Trained the prediction model by updated weights and bias.
+> Trained the prediction model by updated weights and bias. <br>
 > `y = tf.nn.softmax(tf.matmul(images_placeholder, W) + b, name="predictY")`

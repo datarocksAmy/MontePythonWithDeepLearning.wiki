@@ -20,8 +20,7 @@
 ## >> Overall Loss
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/ICE/ICP%2303/Tensorboard%20Graphs/loss.png)<br>
 
-## >> Histogram Loss
+## >> Summary of Histogram Loss
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/ICE/ICP%2303/Tensorboard%20Graphs/Histogram%20Loss.png)<br>
 
-## >> Summary of Histogram Loss
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/ICE/ICP%2303/Tensorboard%20Graphs/Histogram.png)<br>

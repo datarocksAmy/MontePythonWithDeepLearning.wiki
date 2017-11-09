@@ -1,6 +1,6 @@
 # TensorFlow ICP #3 : Graphs + Visualizing Embedding in Tensorboard
 
-![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/ICE/ICP%2303/Embedding%20Words.mp4)<br>
+[![Little red ridning hood](http://i.imgur.com/7YTMFQp.png)](https://vimeo.com/3514904 "Little red riding hood - Click to Watch!")
 ## [ ]
 > 
 

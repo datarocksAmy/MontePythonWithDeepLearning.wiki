@@ -37,11 +37,17 @@
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab02/Graphs/convolution.png)<br>
 > First layers of the convolution performance can be seen on the left. As the training steps went by, the cost dropped along the way.<br>
 
+***
+
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab02/Graphs/conv2.png)<br>
 > For second layer of CNN, the performance definitely looks a lot better than the first layer but still need a lot of fine tuning for a better improvement. <br>
 
+***
+
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab02/Graphs/convWeights.png)<br>
 > For weights, we start with 1 and updated as the model is being trained. Final settled weights have only approximately 0.0867 difference. <br>
+
+***
 
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab02/Graphs/ReLU.png)<br>
 > As for the activation function – ReLU, it was steadily decrease to around 1.<br>

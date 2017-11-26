@@ -1,37 +1,46 @@
 # TensorFlow Lab #2 : CNN
 
 ## [ INTRODUCTION ]
-> Image classification with 2D CNN model using 5 classes of image data in tensorflow.
+> Text classification (customer reviews & review stars) using CNN in tensorflow.
 
 ## [ OBJECTIVES ]
-> Reshape images for both training and testing datasets, labeled them then train with 2-D CNN with cross entropy. Optimize and predict the what the images are to calculate the model accuracy.
+> Using Amazon review in Electronic department to run text classification for star ratings through CNN in tensorflow. Then plot the results in tensorboard for further evaluation.
 
 ## [ APPROACHES/METHODS ]
-> * Load in all 5 classes of images and reshape all of them into the same size – 100 x 100 pixels and assign the labels.<br>
-> * Test and train the images to build label matrix and pixel maps then dump them into CNN net with 2 layers. <br>
-> * Details of CNN L 2 layers of net, one fully connected layer, one pooling and use an activation function “ReLU”. <br>
-> * Gradient Descent Algorithm will be used for training the model to minimize the cost.  <br>
-> * Dropout and cross entropy are also included as fine tuning and for gradient training. <br>
-> * Final steps are optimization, predict the output and calculate the accuracy for the model. Also, tensorboard summaries are being collected to plot the graphs.
+> * Unpack Amazon review data and dump into python as JSON format. <br>
+> * Take only the star ratings and reviews. 1000 reviews are selected for training and 500 for testing. <br>
+> * Train and parse the review. Labels are rating stars which ranges from 1 to 5 ( thus giving us 5+ classes ). <br>
+> * Optimization, predict the output and calculate the accuracy for the model.  <br>
+> * Tensorboard summaries are being collected to plot the graphs <br>
 
 ## [ DATASET ]
-> Coffee, Rice, Noodles, Chocolate, French Bread pictures obtained from google.
+> [Snap dataset : Web Data – Amazon Reviews from Stanford.](https://snap.stanford.edu/data/web-Amazon.html  )
 
 ## [ PARAMETERS ]
-> `x = tf.placeholder(tf.float32, [None, 10000],name='x') ` <br>
-> `y_ = tf.placeholder(tf.float32, [None, 5],name='y_') ` <br>
+> `tf.flags.DEFINE_float("dev_sample_percentage", .1, "Percentage of the training data to use for validation") ` <br>
+> `tf.flags.DEFINE_string("train_data_file", "./data/AmazonReview/1000review", "Data source for the training.")` <br>
+> `tf.flags.DEFINE_string("test_data_file", "./data/AmazonReview/500review", "Data source for the testing.")` <br>
 
-> CNN Layer 1 weight + bias <br>
-> `W_conv1 = weight_variable([5, 5, 1, 32])` <br>
-> `b_conv1 = bias_variable([32])` <br>
+### Model Hyperparameters
+> `tf.flags.DEFINE_integer("embedding_dim", 128, "Dimensionality of character embedding (default: 128)")` <br>
+> `tf.flags.DEFINE_string("filter_sizes", "3,4,5", "Comma-separated filter sizes (default: '3,4,5')")` <br>
+> `tf.flags.DEFINE_integer("num_filters", 128, "Number of filters per filter size (default: 128)")` <br>
+> `tf.flags.DEFINE_float("dropout_keep_prob", 0.5, "Dropout keep probability (default: 0.5)")` <br>
+> `tf.flags.DEFINE_float("l2_reg_lambda", 0.0, "L2 regularization lambda (default: 0.0)")` <br>
 
-> CNN Layer 2 weight + bias<br>
-> `W_conv2 = weight_variable([5, 5, 32, 64])` <br>
-> `b_conv2 = bias_variable([64])` <br>
 
-> CNN Layer 2 weight + bias<br>
-> `W_conv2 = weight_variable([5, 5, 32, 64])` <br>
-> `b_conv2 = bias_variable([64])` <br>
+### Training parameters
+> `tf.flags.DEFINE_integer("batch_size", 64, "Batch Size (default: 64)")` <br>
+> `tf.flags.DEFINE_integer("num_epochs", 200, "Number of training epochs (default: 200)")` <br>
+> `tf.flags.DEFINE_integer("evaluate_every", 100, "Evaluate model on dev set after this many steps (default: 100)")` <br>
+> `tf.flags.DEFINE_integer("checkpoint_every", 100, "Save model after this many steps (default: 100)")` <br>
+> `tf.flags.DEFINE_integer("num_checkpoints", 5, "Number of checkpoints to store (default: 5)")` <br>
+
+
+### Misc Parameters
+> `tf.flags.DEFINE_boolean("allow_soft_placement", True, "Allow device soft device placement")` <br>
+> `tf.flags.DEFINE_boolean("log_device_placement", False, "Log placement of ops on devices")` <br>
+
 
 ## [ EVALUATION & DISCUSSION ]
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab02/Graphs/convolution.png)<br>
@@ -53,10 +62,8 @@
 > As for the activation function – ReLU, it was steadily decrease to around 1.<br>
 
 ## [ CONCLUSION ]
-![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab02/Graphs/final%20output.png)<br>
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab02/Graphs/accuracy.png)<br>
-> The final accuracy for this CNN net is 72%! For a dataset this small (Total of 100 for training/20 for each class), it performs pretty good! <br>
-> For the accuracy graphs on the left, it shows steady improvement to around 300 steps ( total epoch is 500 in this run ).
-If we wish for a higher accuracy on the model, adding more images than what we had now is definitely going to help. <br>
+> The final accuracy for this CNN net is 73.435%! For taking only the partial dataset, I would say the result is fair.
+For the accuracy graphs on the left, it shows steady improvement to around 300 steps ( total epoch is 500 in this run ).<br>
+> If we wish to improve/better fine tune the model, training all text data might help. But that would definitely take more time without a GPU support. <br>
 
-> The in-class exercise is for text-implementation, I thought doing an image one would be fun since they interchange with each other on the same concept. <br>

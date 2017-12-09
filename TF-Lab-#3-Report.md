@@ -18,12 +18,6 @@
 ## [ DATASET ]
 > [Keras IMDB dataset](https://keras.io/datasets/)
 
-## [ PARAMETERS ]
-> `tf.flags.DEFINE_float("dev_sample_percentage", .1, "Percentage of the training data to use for validation") ` <br>
-> `tf.flags.DEFINE_string("train_data_file", "./data/AmazonReview/1000review", "Data source for the training.")` <br>
-> `tf.flags.DEFINE_string("test_data_file", "./data/AmazonReview/500review", "Data source for the testing.")` <br>
-
-
 ## [ EVALUATION & DISCUSSION ]
 ![](https://github.com/datarocksAmy/MontePythonWithDeepLearning/blob/master/Lab/TF-Lab03/Graphs/CNN%20result.png)<br>
 > CNN trained model comes with an accuracy of 87.88% and a loss of 0.289. For testing, the accuracy went down a little, around 85.63% and the loss went up to 0.3264.<br>
